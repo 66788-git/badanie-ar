@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popiersie dekoracyjne</title>
+<script type="module"
+        src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+         max-width: 36rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem;
+         line-height: 1.6; color: #1a1a1a; }
+  h1 { font-size: 1.35rem; margin-bottom: .25rem; }
+  .prezentacja { width: 100%; height: 60vh; min-height: 320px;
+                 background: #f0f0f0; border-radius: 10px; margin: 1rem 0; }
+  model-viewer { width: 100%; height: 100%; --poster-color: #f0f0f0; }
+  .opis { font-size: 1rem; }
+  .instrukcja { background: #eef3f8; padding: .9rem 1rem; border-radius: 8px;
+                font-size: .95rem; margin: 1.25rem 0; }
+  .dalej { display: block; text-align: center; background: #1a1a1a; color: #fff;
+           text-decoration: none; padding: .95rem 1rem; border-radius: 8px;
+           font-size: 1.05rem; margin-top: 1.75rem; }
+</style>
+</head>
+<body>
+
+<h1>Popiersie dekoracyjne</h1>
+<p class="opis">Odlew gipsowy, wykończenie matowe. Element dekoracyjny przeznaczony
+   na półkę, biurko lub parapet.</p>
+
+<!-- Na iPhonie AR uruchamia sie przez Quick Look, ktory wymaga pliku USDZ.
+     model-viewer potrafi wygenerowac go samodzielnie z pliku GLB i tak dziala ponizszy kod.
+     Jesli Twoja aplikacja skanujaca eksportuje rowniez USDZ, wgraj go obok jako model.usdz
+     i dopisz w znaczniku ponizej linie:   ios-src="model.usdz"
+     Wlasny plik USDZ dziala pewniej niz generowany automatycznie. -->
+<div class="prezentacja">
+  <model-viewer
+      src="model.glb"
+      alt="Popiersie dekoracyjne"
+      camera-controls
+      touch-action="pan-y"
+      ar
+      ar-modes="webxr scene-viewer quick-look"
+      ar-scale="fixed"
+      ar-placement="floor"
+      shadow-intensity="1"
+      exposure="1"
+      loading="eager">
+    <button slot="ar-button" class="dalej" style="margin:0 auto 1rem; width:85%;">
+      Zobacz w swoim otoczeniu
+    </button>
+  </model-viewer>
+</div>
+
+<div class="instrukcja">
+  <strong>Co zrobić:</strong> obróć obiekt palcem, aby obejrzeć go ze wszystkich stron.
+  Następnie dotknij przycisku <em>Zobacz w swoim otoczeniu</em> i skieruj telefon na podłogę
+  lub blat, aby umieścić obiekt w swoim pokoju. Poświęć na to około minuty.
+</div>
+
+<!-- UWAGA: podmień adres poniżej na własny link do formularza.
+     Fragment &entry.000000=A przekazuje do ankiety informację o grupie. -->
+<a class="dalej" href="https://docs.google.com/forms/d/e/TWOJ_IDENTYFIKATOR/viewform?usp=pp_url&entry.000000=A">
+  Przejdź do ankiety
+</a>
+
+</body>
+</html>
