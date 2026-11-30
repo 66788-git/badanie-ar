@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badanie do pracy magisterskiej</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+         max-width: 34rem; margin: 0 auto; padding: 2rem 1.25rem;
+         line-height: 1.6; color: #1a1a1a; }
+  h1 { font-size: 1.3rem; }
+  .ukryty { display: none; }
+  .ramka { background: #fff4e5; border: 1px solid #e0b97d; padding: 1.1rem;
+           border-radius: 10px; margin: 1.25rem 0; }
+  .przycisk { display: block; text-align: center; background: #1a1a1a; color: #fff;
+              text-decoration: none; border: none; width: 100%; cursor: pointer;
+              padding: .95rem 1rem; border-radius: 8px; font-size: 1.05rem;
+              margin-top: 1rem; font-family: inherit; }
+  .adres { background: #f2f2f2; padding: .7rem; border-radius: 6px;
+           font-size: .85rem; word-break: break-all; margin-top: 1rem; }
+  ol { padding-left: 1.2rem; }
+  li { margin-bottom: .4rem; }
+</style>
+</head>
+<body>
+
+<!-- Widok zwykły: przekierowanie do wylosowanego wariantu -->
+<div id="ladowanie">
+  <h1>Trwa przygotowywanie badania</h1>
+  <p>Za chwilę nastąpi przekierowanie. Jeśli nic się nie dzieje,
+     <a id="reczny" href="#">kliknij tutaj</a>.</p>
+</div>
+
+<!-- Widok ostrzegawczy: przeglądarka wbudowana w aplikację -->
+<div id="ostrzezenie" class="ukryty">
+  <h1>Otwórz tę stronę w przeglądarce</h1>
+  <div class="ramka">
+    <p style="margin-top:0"><strong>Strona została otwarta wewnątrz aplikacji</strong>
+       (na przykład Facebooka lub Messengera). W takim oknie badanie nie zadziała poprawnie,
+       ponieważ nie obsługuje ono rozszerzonej rzeczywistości.</p>
+    <p style="margin-bottom:0">Otwórz ten sam adres w Chrome lub Safari.</p>
+  </div>
+
+  <button class="przycisk" id="otworz">Otwórz w przeglądarce</button>
+
+  <p style="margin-top:1.5rem"><strong>Jeśli przycisk nie zadziała, zrób to ręcznie:</strong></p>
+  <ol>
+    <li>Dotknij trzech kropek lub strzałki w rogu ekranu.</li>
+    <li>Wybierz <em>Otwórz w przeglądarce</em>, <em>Otwórz w Chrome</em> lub <em>Otwórz w Safari</em>.</li>
+  </ol>
+
+  <p>Możesz też skopiować adres i wkleić go do przeglądarki:</p>
+  <div class="adres" id="adres"></div>
+  <button class="przycisk" id="kopiuj">Skopiuj adres</button>
+</div>
+
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+
+  // Przeglądarki wbudowane w aplikacje: Facebook, Messenger, Instagram,
+  // LinkedIn, TikTok, Snapchat, WhatsApp oraz ogólny WebView Androida.
+  var wApce = /FBAN|FBAV|FB_IAB|Instagram|LinkedInApp|Twitter|Snapchat|musical_ly|Bytedance|WhatsApp|Line\//i.test(ua)
+              || /; wv\)/i.test(ua);
+
+  var adres = window.location.href.split('#')[0];
+
+  if (wApce) {
+    document.getElementById('ladowanie').classList.add('ukryty');
+    document.getElementById('ostrzezenie').classList.remove('ukryty');
+    document.getElementById('adres').textContent = adres;
+
+    var android = /Android/i.test(ua);
+
+    document.getElementById('otworz').addEventListener('click', function () {
+      if (android) {
+        // Wymuszenie otwarcia w Chrome na Androidzie
+        var bez = adres.replace(/^https?:\/\//, '');
+        window.location.href = 'intent://' + bez +
+          '#Intent;scheme=https;package=com.android.chrome;end';
+      } else {
+        // Na iOS próba przekazania adresu do Safari
+        window.location.href = adres.replace(/^https:/, 'x-safari-https:');
+      }
+    });
+
+    document.getElementById('kopiuj').addEventListener('click', function () {
+      var btn = this;
+      navigator.clipboard.writeText(adres).then(function () {
+        btn.textContent = 'Skopiowano';
+      }).catch(function () {
+        btn.textContent = 'Zaznacz adres powyżej i skopiuj ręcznie';
+      });
+    });
+    return;
+  }
+
+  // Losowy przydział do jednej z dwóch grup, po 50%.
+  var grupa = sessionStorage.getItem('grupa');
+  if (!grupa) {
+    grupa = Math.random() < 0.5 ? 'A' : 'B';
+    sessionStorage.setItem('grupa', grupa);
+  }
+  var cel = (grupa === 'A') ? 'ar.html' : 'zdjecia.html';
+  document.getElementById('reczny').href = cel;
+  setTimeout(function () { window.location.replace(cel); }, 700);
+})();
+</script>
+</body>
+</html>
